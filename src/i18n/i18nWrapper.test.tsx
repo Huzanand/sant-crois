@@ -1,4 +1,5 @@
 import { act, render, screen } from "@testing-library/react";
+import { parseLanguage } from "./languageCookie";
 import I18nWrapper from "./i18nWrapper";
 import type { i18n as I18n } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -37,6 +38,27 @@ it("changes the language once for all components (M-13)", async () => {
 
     expect(screen.getAllByText("Politique de confidentialité")).toHaveLength(3);
     expect(changeLanguage).toHaveBeenCalledTimes(1);
+    expect(document.cookie).toContain("interfaceLanguage=French");
+});
+
+it("starts in the language from the cookie", () => {
+    render(
+        <StoreProvider language="German">
+            <I18nWrapper>
+                <Text />
+            </I18nWrapper>
+        </StoreProvider>,
+    );
+    expect(i18n.language).toBe("German");
+});
+
+it.each([
+    ["French", "French"],
+    ["ukrainian", "Ukrainian"],
+    ["<script>", "English"],
+    [undefined, "English"],
+])("reads the cookie value %s as %s", (value, expected) => {
+    expect(parseLanguage(value)).toBe(expected);
 });
 
 it("keeps a separate language for each provider", async () => {

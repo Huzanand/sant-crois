@@ -4,20 +4,18 @@ import Footer from "@/components/footer/Footer";
 import { StoreProvider } from "@/store/storeProvider";
 import { useEffect, useState } from "react";
 import { useOwnStore } from "@/store/storeProvider"; // Используем хук вместо прямого импорта Store
-import dynamic from "next/dynamic";
+import I18nWrapper from "@/i18n/i18nWrapper";
 import Script from "next/script";
-
-const I18nWrapper = dynamic(() => import("@/i18n/i18nWrapper"), {
-    ssr: false,
-});
 
 export default function ClientLayout({
     children,
+    language,
 }: {
     children: React.ReactNode;
+    language: string;
 }) {
     return (
-        <StoreProvider>
+        <StoreProvider language={language}>
             <LoadedContent>
                 {children}
                 <Script
@@ -55,7 +53,7 @@ function LoadedContent({ children }: { children: React.ReactNode }) {
         <I18nWrapper>
             <div
                 style={
-                    typeof window !== "undefined"
+                    bgUrl
                         ? {
                               background: `url(${bgUrl}) center/cover no-repeat`,
                           }

@@ -2,6 +2,8 @@ import "../styles/globals.css";
 import ServerLayout from "./server-layout";
 import ClientLayout from "./client-layout";
 import { StrictMode } from "react";
+import { cookies } from "next/headers";
+import { LANGUAGE_COOKIE, parseLanguage } from "@/i18n/languageCookie";
 import type { Metadata } from "next";
 
 const title = "Sant Crois";
@@ -21,10 +23,12 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const language = parseLanguage(cookies().get(LANGUAGE_COOKIE)?.value);
+
     return (
         <StrictMode>
             <ServerLayout>
-                <ClientLayout>{children}</ClientLayout>
+                <ClientLayout language={language}>{children}</ClientLayout>
             </ServerLayout>
         </StrictMode>
     );

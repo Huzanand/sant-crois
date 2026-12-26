@@ -84,6 +84,8 @@
     background: #eae6ff;
     box-shadow: 0px 4px 12px 0px rgba(163, 148, 205, 0.34);
 
+    /* closed from the first render: before the page background loads, the list was visible */
+    height: 0px;
     overflow: hidden;
     transition: all 0.3s;
 }

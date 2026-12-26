@@ -2,6 +2,7 @@
 
 import { I18nextProvider } from "react-i18next";
 import { createI18n } from "./i18n";
+import { saveLanguageCookie } from "./languageCookie";
 import { useEffect, useState } from "react";
 import { useOwnStore } from "@/store/storeProvider";
 
@@ -16,6 +17,7 @@ export default function I18nWrapper({
     const [i18n] = useState(() => createI18n(selectedInterfaceLanguage));
 
     useEffect(() => {
+        saveLanguageCookie(selectedInterfaceLanguage);
         if (i18n.language !== selectedInterfaceLanguage) {
             i18n.changeLanguage(selectedInterfaceLanguage);
         }
