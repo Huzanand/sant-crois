@@ -3,6 +3,7 @@
 import { I18nextProvider } from "react-i18next";
 import i18n from "./i18n";
 import { useEffect, useState } from "react";
+import { useOwnStore } from "@/store/storeProvider";
 
 export default function I18nWrapper({
     children,
@@ -10,6 +11,13 @@ export default function I18nWrapper({
     children: React.ReactNode;
 }) {
     const [isReady, setIsReady] = useState(false);
+    const selectedInterfaceLanguage = useOwnStore(
+        (state) => state.selectedInterfaceLanguage
+    );
+
+    useEffect(() => {
+        i18n.changeLanguage(selectedInterfaceLanguage);
+    }, [selectedInterfaceLanguage]);
 
     useEffect(() => {
         const checkReady = () => {
