@@ -73,7 +73,7 @@ const Card: React.FC<ICard> = ({
           </div>
 
           <div style={{ paddingBottom: "16px" }}>
-            {secondaryTopics ? (
+            {secondaryTopics?.length ? (
               <div>
                 <p className="headlines-s" style={{ paddingBottom: "8px" }}>
                   {`${t("secondary themes")}:`}
@@ -145,10 +145,12 @@ const Card: React.FC<ICard> = ({
           )}
 
           <p className={`body-l ${styled.primaryTopic}`}>
-            {makeFirstLetterUppercase(primaryTopics[0])}
+            {primaryTopics.length
+              ? makeFirstLetterUppercase(primaryTopics[0])
+              : null}
           </p>
           <div>
-            {secondaryTopics ? (
+            {secondaryTopics?.length ? (
               <p className={`body-s ${styled.secondaryTopic}`}>
                 {makeFirstLetterUppercase(secondaryTopics[0])}
               </p>

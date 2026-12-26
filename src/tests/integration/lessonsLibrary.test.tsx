@@ -142,5 +142,19 @@ describe("Lesson Library integration", () => {
     );
   });
 
-  it.todo("renders a lesson with empty secondaryTopics (C-3)");
+  it("renders a lesson with empty topic lists (C-3)", async () => {
+    (getAllLessons as jest.Mock).mockResolvedValue({
+      ...lessonsResponse,
+      lessons: lessonsResponse.lessons.map((lesson) => ({
+        ...lesson,
+        primaryTopics: [],
+        secondaryTopics: [],
+      })),
+    });
+
+    renderHome();
+
+    expect(await screen.findAllByText("Present Simple")).toHaveLength(2);
+    expect(screen.queryByText("secondary themes:")).not.toBeInTheDocument();
+  });
 });
