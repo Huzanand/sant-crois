@@ -266,7 +266,9 @@
         "header": "Je n’ai rien pu trouver...",
         "text": "Essayez de modifier ou de réinitialiser les filtres pour voir d’autres résultats.",
         "resetFilters": "Réinitialiser les filtres",
-        "homeButton": "Retour à l’accueil"
+        "homeButton": "Retour à l’accueil",
+        "crashHeader": "Une erreur s’est produite",
+        "tryAgain": "Réessayer"
     },
     "vr": {
         "welcome": "Bienvenue",

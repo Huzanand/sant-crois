@@ -1,3 +1,5 @@
+"use client";
+
 import styles from "./error404.module.css";
 import Image from "next/image";
 import maskot from "../../assets/maskot_not_found.png";
@@ -6,10 +8,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
 interface errorProps {
-  page: "home" | "lesson" | "check";
+  page: "home" | "lesson" | "check" | "crash";
+  onRetry?: () => void;
 }
 
-const Error404: React.FC<errorProps> = ({ page }) => {
+const Error404: React.FC<errorProps> = ({ page, onRetry }) => {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -23,7 +26,7 @@ const Error404: React.FC<errorProps> = ({ page }) => {
       }}
     >
       <div className={styles.text_content}>
-        <h2 className="headlines-l">{t("maskot404.header")}</h2>
+        <h2 className="headlines-l">{t(page === "crash" ? "maskot404.crashHeader" : "maskot404.header")}</h2>
         {page === "home" ? (
           <p className="body-l">{t("maskot404.text")}</p>
         ) : undefined}
@@ -38,6 +41,10 @@ const Error404: React.FC<errorProps> = ({ page }) => {
             }}
           >
             <span className="buttons-l">{t("maskot404.resetFilters")}</span>
+          </button>
+        ) : page === "crash" ? (
+          <button className={styles.btn} onClick={onRetry}>
+            <span className="buttons-l">{t("maskot404.tryAgain")}</span>
           </button>
         ) : (
           <Link href={"/"}>

@@ -52,6 +52,15 @@ describe("Error404", () => {
     ).toBeInTheDocument();
     expect(screen.getByAltText("maskot")).toBeInTheDocument();
   });
+  it("shows the crash text and calls onRetry", async () => {
+    const onRetry = jest.fn();
+    render(<Error404 page="crash" onRetry={onRetry} />);
+    expect(screen.getByText("maskot404.crashHeader")).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "maskot404.tryAgain" }),
+    );
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
   it("resets filters when clicking the reset filters button", async () => {
     const user = userEvent.setup();
     render(<Error404 page="home" />);
