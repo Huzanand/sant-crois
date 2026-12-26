@@ -43,7 +43,7 @@
   - `rooms/[roomId]/` — виртуальная комната и её результаты
   - `[locale]/about|contacts|cookie|faq|privacy|team|terms-of-use` — статические страницы, переводы через `utils/getServerTranslations.ts`
   - `api/rooms/[roomId]/` — серверные прокси-маршруты к бэку
-  - `layout.tsx` → `server-layout.tsx` + `client-layout.tsx` (провайдеры, фон, футер, Clarity)
+  - `layout.tsx` → `server-layout.tsx` + `client-layout.tsx` (провайдеры, фон, футер, Clarity); `not-found.tsx`, `error.tsx`
 - `src/components/` — UI-компоненты (у каждого своя папка с `*.module.css` и тестами рядом)
 - `src/store/` — `store.ts` (основной store), `interceptorsStore.ts` (глобальные флаги loading/error), `storeProvider.tsx` (хук `useOwnStore`)
 - `src/api/api.ts` — axios-инстанс и интерцепторы, функции запросов
@@ -68,7 +68,10 @@ ID из аудита (C-1, H-3, M-10 и т.д.) используем в комм
    - CSP не добавлен: ждёт решения по Clarity (M-3). Когда отправка ответов комнаты не удалась, ученик остаётся на странице, но сообщения об ошибке нет (этап 8, M-12).
    - Две ошибки в текстах (исправить разрешено 2026-12-26): FAQ в `French.json` написан по-немецки; заголовок страницы Privacy — «Terms of use» (`[locale]/privacy/page.tsx` берёт ключ `TermsOfUse` вместо `PrivacyPolicy`). На этих снимках отличия от `before` ожидаемы.
 3. **Обновление Next до последней 14.2.x** (H-1), отдельным коммитом. Решение 2026-12-26: делаем в самом конце, после этапа 9.
-4. **Рендеринг:** C-1 (убрать `ssr:false`), Suspense для `useSearchParams`, `error.tsx`/`not-found.tsx`.
+4. **Рендеринг:** C-1 (убрать `ssr:false`), `error.tsx`/`not-found.tsx`. ✓ сделано 2026-12-26, ждёт проверки
+   - Язык интерфейса хранится ещё и в cookie `interfaceLanguage` (`src/i18n/languageCookie.ts`), корневой layout читает её, поэтому все страницы рендерятся на каждый запрос. `Suspense` для `useSearchParams` из-за этого не нужен. Если убрать чтение cookie, сборка главной упадёт без `Suspense`.
+   - `cssChunking: "strict"` в `next.config.js` не убирать: без него порядок CSS-файлов может измениться и сдвинуть вид.
+   - Ошибку в самом корневом layout (провайдеры, футер) `error.tsx` не ловит, `global-error.tsx` пока нет.
 5. **Состояние:** H-2, H-3, баги из H-5.
 6. **Дублирование и API-слой:** H-10, M-4, M-17.
 7. **Ресурсы и производительность:** H-9, M-7, M-8, M-9.
@@ -83,10 +86,8 @@ ID из аудита (C-1, H-3, M-10 и т.д.) используем в комм
 5. H-6: `<div onClick>` меняем на `<button>`/`<Link>`, но элементы должны выглядеть точно так же (сбросить стили кнопки, те же классы). Сверять скриншотами «до/после».
 
 ## Известные проблемы
-- **C-1:** весь UI обёрнут в `dynamic(..., { ssr: false })` (`src/app/client-layout.tsx`), сервер отдаёт пустой `<body>`.
 - **H-2:** один глобальный флаг `loading`/`error` на все запросы (`api.ts` + `interceptorsStore.ts`). Ошибка одного запроса показывает 404 поверх нормальной страницы.
 - **H-3:** `useOwnStore((state) => state)` в 18 файлах, поэтому лишние перерисовки. `persist` без `partialize` сериализует весь store.
-- Нет `error.tsx`/`not-found.tsx` (этап 4): любая ошибка рендера даёт белый экран.
 - **H-5:** размер страницы 12 в store и 10 в `Pagination`; фильтры шлют два запроса; ответы отправляются из `useEffect` страницы результатов (повтор при обновлении).
 - **H-7:** CI запускает только тесты и только на push в `main`. `next.config.js` отключает ESLint при сборке, правило `exhaustive-deps` выключено.
 - Мусор: опечатки в именах (`DefaultViev`, `DropdawnViev`, `Recomandations`, `TrankateText`, `ModalMod`/`modalMob`). Неиспользуемые файлы удалены в этапе 2 с подтверждения; `docker-compose.yml` остаётся, им пользуются.
