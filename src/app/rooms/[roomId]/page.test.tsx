@@ -286,6 +286,39 @@ describe("Room", () => {
     expect(mockPush).toHaveBeenCalledWith("/rooms/room-123/results");
   });
 
+  it("stays on the page when the answers are not accepted", async () => {
+    const user = userEvent.setup();
+    const consoleError = jest.spyOn(console, "error").mockImplementation();
+
+    mockUseOwnStore.mockReturnValue({
+      virtualRoom: createVirtualRoom({ isFinished: false }),
+      setVirtualRoom: mockSetVirtualRoom,
+      setVRAnswers: mockSetVRAnswers,
+      setResults: mockSetResults,
+      userAnswers: [],
+      setUserAnswers: mockSetUserAnswers,
+    });
+
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: false,
+      json: async () => ({ error: "Failed to send answers" }),
+    });
+
+    render(<Room />);
+
+    await user.click(screen.getByRole("button", { name: "Finish lesson" }));
+
+    await waitFor(() =>
+      expect(consoleError).toHaveBeenCalledWith(
+        "Error posting answers:",
+        expect.any(Error),
+      ),
+    );
+    expect(mockSetVRAnswers).not.toHaveBeenCalled();
+    expect(mockPush).not.toHaveBeenCalled();
+    consoleError.mockRestore();
+  });
+
   it("shows finish lesson button for an unfinished room", () => {
     const virtualRoom = createVirtualRoom({
       isFinished: false,

@@ -88,6 +88,8 @@ const Room = () => {
           body: JSON.stringify(userAnswers),
         });
 
+        if (!res.ok) throw new Error("Failed to send answers");
+
         const result = await res.json();
 
         setVRAnswers(result);

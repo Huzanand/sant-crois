@@ -1,15 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
+import { backendRoomUrl } from "../backendRoomUrl";
 
 export async function GET(
     request: NextRequest,
     { params }: { params: { roomId: string } }
 ) {
-    const { roomId } = params;
+    const url = backendRoomUrl(params.roomId);
+    if (!url) {
+        return NextResponse.json({ error: "Invalid room id" }, { status: 400 });
+    }
 
     try {
-        const res = await fetch(`${BASE_URL}/rooms/${roomId}`, {
+        const res = await fetch(url, {
             next: { revalidate: 0 },
         });
 
