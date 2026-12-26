@@ -1,7 +1,13 @@
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
 import styles from "./loader.module.css";
 import animationData from "../../assets/animations/loader.json";
 import { useLanguageSync } from "@/utils/useLanguage";
+
+// lottie-react needs "document" on import, so on the server it broke the whole page (error 500)
+const Lottie = dynamic(() => import("lottie-react"), {
+    ssr: false,
+    loading: () => <div style={{ width: 280, height: 280 }} />,
+});
 
 const Loader = () => {
     const { t } = useLanguageSync();
