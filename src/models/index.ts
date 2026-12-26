@@ -167,6 +167,7 @@ export interface IActions {
   setUserAnswers: (answer: IAnswer) => void;
   clearUserAnswers: () => void;
   clearResults: () => void;
+  clearLoadedData: () => void;
 
   sendUserAnswers: (exerciseId: string) => void;
   setResults: (newResults: ICheckAnswers[]) => void;

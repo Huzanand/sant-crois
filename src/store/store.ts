@@ -225,6 +225,16 @@ export const Store = (initState: IState = initialState) => {
             clearUserAnswers: () => set({ userAnswers: [] }),
             clearResults: () => set({ results: [] }),
 
+            // Keeps the user's answers
+            clearLoadedData: () =>
+              set({
+                lessons: [],
+                lesson: null,
+                virtualRoom: null,
+                relatedContents: [],
+                results: [],
+              }),
+
             sendUserAnswers: async (lessonId) => {
               const { userAnswers } = get();
               const newResult = await postUserAnswers(lessonId, userAnswers);
