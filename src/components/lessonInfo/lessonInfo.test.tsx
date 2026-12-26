@@ -29,6 +29,15 @@ describe("LessonInfo", () => {
     expect(mockUseMobile).toHaveBeenCalledWith(1024);
   });
 
+  it("renders both views while the screen size is unknown", () => {
+    mockUseMobile.mockReturnValue(undefined);
+
+    render(<LessonInfo />);
+
+    expect(screen.getByTestId("default-view")).toBeInTheDocument();
+    expect(screen.getByTestId("mobile-view")).toBeInTheDocument();
+  });
+
   it("renders mobile view when screen is mobile", () => {
     mockUseMobile.mockReturnValue(true);
 

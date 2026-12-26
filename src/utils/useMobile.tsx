@@ -1,19 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
-export const useMobile = (width: number) => {
-    const [isMobile, setIsMobile] = useState(false);
+// undefined: the screen size is not known yet (HTML from the server and its first render in the browser)
+export const useMobile = (width: number): boolean | undefined => {
+    const query = `(max-width: ${width}px)`;
 
-    useEffect(() => {
-        const mediaQuery = window.matchMedia(`(max-width: ${width}px)`);
-        setIsMobile(mediaQuery.matches);
+    const subscribe = useCallback(
+        (onChange: () => void) => {
+            const mediaQuery = window.matchMedia(query);
+            mediaQuery.addEventListener("change", onChange);
 
-        const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-        mediaQuery.addEventListener("change", handler);
+            return () => mediaQuery.removeEventListener("change", onChange);
+        },
+        [query]
+    );
 
-        return () => mediaQuery.removeEventListener("change", handler);
-    }, [width]);
-
-    return isMobile;
+    return useSyncExternalStore<boolean | undefined>(
+        subscribe,
+        () => window.matchMedia(query).matches,
+        () => undefined
+    );
 };

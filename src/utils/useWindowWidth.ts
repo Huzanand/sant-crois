@@ -1,18 +1,17 @@
 'use client';
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 
-export const useWindowWidth = () => {
-    const [width, setWidth] = useState(typeof window !== "undefined" ? window.innerWidth : 0);
+const subscribe = (onChange: () => void) => {
+    window.addEventListener("resize", onChange);
 
-    useEffect(() => {
-        const handleResize = () => setWidth(window.innerWidth);
-
-        window.addEventListener("resize", handleResize);
-        handleResize(); // Проверяем ширину при монтировании
-
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
-
-    return width;
+    return () => window.removeEventListener("resize", onChange);
 };
+
+// The server doesn't know the width, so it renders the desktop version
+export const useWindowWidth = () =>
+    useSyncExternalStore(
+        subscribe,
+        () => window.innerWidth,
+        () => Infinity
+    );

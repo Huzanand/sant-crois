@@ -106,9 +106,10 @@ const DefaultViev = () => {
                         <div className={styles.item}>
                             <span>{`${t("level")}:`}</span>
                             <div className={styles.content}>
-                                {t(
-                                    `selectedLanguageLevel.${lesson?.languageLevel}`
-                                )}
+                                {lesson?.languageLevel &&
+                                    t(
+                                        `selectedLanguageLevel.${lesson.languageLevel}`
+                                    )}
                             </div>
                         </div>
                     </div>

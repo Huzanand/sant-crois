@@ -125,7 +125,24 @@
     }
 }
 
+/* display: contents - the wrapper itself does not change the layout */
+.desktopOnly {
+    display: contents;
+}
+
+.mobileOnly {
+    display: none;
+}
+
 @media screen and (max-width: 1024px) {
+    .desktopOnly {
+        display: none;
+    }
+
+    .mobileOnly {
+        display: contents;
+    }
+
     .container {
         padding-top: 0;
     }
