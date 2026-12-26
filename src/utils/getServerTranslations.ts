@@ -1,25 +1,19 @@
-// lib/i18n/serverTranslation.ts
+import { createInstance } from "i18next";
+import { findLocale, resources } from "@/i18n/resources";
+
 type TranslationOptions = Record<string, string | number | boolean | undefined>;
 
-
-
 export async function getServerTranslation(locale: string) {
-    const i18next = (await import("i18next")).default;
+    // A separate instance per call: a shared one mixes languages of parallel requests
+    const instance = createInstance();
 
-    const resources = {
-        English: { translation: (await import("../locales/English.json")).default },
-        Ukrainian: { translation: (await import("../locales/Ukrainian.json")).default },
-        French: { translation: (await import("../locales/French.json")).default },
-        German: { translation: (await import("../locales/German.json")).default },
-    };
-
-    await i18next.init({
+    await instance.init({
         resources,
-        lng: locale,
+        lng: findLocale(locale),
         fallbackLng: "English",
         interpolation: { escapeValue: false },
     });
 
-    const t = (key: string, options?: TranslationOptions) => i18next.t(key, options);
-    return t;
+    return (key: string, options?: TranslationOptions) =>
+        instance.t(key, options);
 }
