@@ -1,16 +1,24 @@
 import { act, render, screen } from "@testing-library/react";
 import I18nWrapper from "./i18nWrapper";
-import i18n from "./i18n";
+import type { i18n as I18n } from "i18next";
+import { useTranslation } from "react-i18next";
 import { StoreProvider, useOwnStore } from "@/store/storeProvider";
 import { useLanguageSync } from "@/utils/useLanguage";
 
+let i18n: I18n;
 let selectLanguage: (field: string, value: string) => void;
 
 const Text = () => {
     const { t } = useLanguageSync();
+    i18n = useTranslation().i18n;
     selectLanguage = useOwnStore((state) => state.onSelectChange);
     return <p>{t("PrivacyPolicy")}</p>;
 };
+
+beforeEach(() => {
+    sessionStorage.clear();
+    localStorage.clear();
+});
 
 it("changes the language once for all components (M-13)", async () => {
     render(
@@ -29,4 +37,24 @@ it("changes the language once for all components (M-13)", async () => {
 
     expect(screen.getAllByText("Politique de confidentialité")).toHaveLength(3);
     expect(changeLanguage).toHaveBeenCalledTimes(1);
+});
+
+it("keeps a separate language for each provider", async () => {
+    const page = (
+        <StoreProvider>
+            <I18nWrapper>
+                <Text />
+            </I18nWrapper>
+        </StoreProvider>
+    );
+    render(page);
+    const first = i18n;
+    render(page);
+    const second = i18n;
+
+    await act(async () => {
+        await second.changeLanguage("German");
+    });
+    expect(first).not.toBe(second);
+    expect(first.language).toBe("English");
 });
