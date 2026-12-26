@@ -46,7 +46,7 @@ const Card: React.FC<ICard> = ({
           ) : undefined}
 
           <div style={{ paddingBottom: "16px" }}>
-            {primaryTopics ? (
+            {primaryTopics.length ? (
               <div>
                 <p className="headlines-s" style={{ paddingBottom: "8px" }}>
                   {`${t("main themes")}:`}
@@ -80,7 +80,7 @@ const Card: React.FC<ICard> = ({
                 </p>
                 <div>
                   {secondaryTopics.map((topic, index) => {
-                    if (index + 1 === primaryTopics.length) {
+                    if (index + 1 === secondaryTopics.length) {
                       return (
                         <p className="body-s" key={"secondaryTopic " + index}>
                           {`${makeFirstLetterUppercase(topic)}.`}
@@ -135,7 +135,6 @@ const Card: React.FC<ICard> = ({
           {!recomendation && (
             <div
               className={styled.infoBtn}
-              style={recomendation ? { right: "1rem" } : undefined}
               onMouseEnter={() => setShowInfo(true)}
             >
               <div>
@@ -174,7 +173,7 @@ const Card: React.FC<ICard> = ({
                 ? {
                     width: "100%",
                     justifyContent: "space-between",
-                    marginTop: recomendation ? "0.5rem" : undefined,
+                    marginTop: "0.5rem",
                   }
                 : undefined
             }
