@@ -655,23 +655,6 @@ describe("Store", () => {
     });
   });
 
-  describe("toggleVirtualKeyboard", () => {
-    it("toggles virtual keyboard state", () => {
-      const store = Store({
-        ...initialState,
-        virtualKeyboard: false,
-      });
-
-      store.getState().toggleVirtualKeyboard();
-
-      expect(store.getState().virtualKeyboard).toBe(true);
-
-      store.getState().toggleVirtualKeyboard();
-
-      expect(store.getState().virtualKeyboard).toBe(false);
-    });
-  });
-
   describe("resetSize", () => {
     it("resets size to 12", () => {
       const store = Store({

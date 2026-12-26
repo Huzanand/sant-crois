@@ -40,7 +40,6 @@ export const initialState: IState = {
   selectedTags: [],
   targetAgeGroups: [],
   selectedAgeGroup: [],
-  virtualKeyboard: false,
   sortingOptions: [
     "rating",
     "views",
@@ -256,11 +255,6 @@ export const Store = (initState: IState = initialState) => {
               }
             },
 
-            toggleVirtualKeyboard: () =>
-              set((state) => ({
-                virtualKeyboard: !state.virtualKeyboard,
-              })),
-
             setSize: (inc) => {
               if (inc === 0) {
                 set(() => ({
@@ -285,13 +279,6 @@ export const Store = (initState: IState = initialState) => {
               set(() => ({
                 offset: newOffset,
               }));
-            },
-
-            rehydrateState: () => {
-              const storedState = sessionStorage.getItem("lesson-storage");
-              if (storedState) {
-                set(JSON.parse(storedState));
-              }
             },
 
             setHomePageContentHeight: (contentHeight) => {

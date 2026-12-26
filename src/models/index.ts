@@ -133,7 +133,6 @@ export interface IState {
   selectedTags: string[];
   targetAgeGroups: string[];
   selectedAgeGroup: string[];
-  virtualKeyboard: boolean;
   sortingOptions: string[];
   selectedSorting:
     | "views"
@@ -177,7 +176,6 @@ export interface IActions {
   resetSize: () => void;
   onSelectChange: (selectedLearningLanguage: string, value: string) => void;
   setOffset: (newPage: number) => void;
-  toggleVirtualKeyboard: () => void;
   setHomePageContentHeight: (contentHeight: number) => void;
   setOpenInDev: (newState: boolean) => void;
 }
@@ -211,11 +209,4 @@ export interface ICard {
   customStyles?: Record<string, unknown>;
   recomendation?: boolean;
   ageGroup?: "ADULT" | "KIDS";
-}
-
-// ANSWER CHOOSE TASK
-
-export interface IAnswerChoose {
-  questionId: string;
-  selectedOption: string | null;
 }

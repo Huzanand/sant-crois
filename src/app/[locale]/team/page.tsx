@@ -9,7 +9,6 @@ import Didenko from "../../../assets/developers/DidenkoO.png";
 import Zlobin from "../../../assets/developers/ZlobinE.png";
 import Ivan from "../../../assets/developers/Ivan.png";
 
-Ihnatova;
 type Locale = "English" | "Ukrainian" | "French" | "German";
 
 interface TeamPageProps {
