@@ -10,9 +10,4 @@ describe("getServerTranslation", () => {
         expect(fr("PrivacyPolicy")).toBe("Politique de confidentialité");
         expect(de("PrivacyPolicy")).toBe("Datenschutzrichtlinie");
     });
-
-    it("accepts a language name in lower case", async () => {
-        const t = await getServerTranslation("french");
-        expect(t("PrivacyPolicy")).toBe("Politique de confidentialité");
-    });
 });

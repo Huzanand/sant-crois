@@ -1,5 +1,7 @@
-import { notFound } from "next/navigation";
-import { findLocale, locales } from "@/i18n/resources";
+import { locales } from "@/i18n/resources";
+
+// Any other language in the address is a 404
+export const dynamicParams = false;
 
 export function generateStaticParams() {
     return locales.map((locale) => ({ locale }));
@@ -7,12 +9,6 @@ export function generateStaticParams() {
 
 export default function LocaleLayout({
     children,
-    params: { locale },
-}: Readonly<{
-    children: React.ReactNode;
-    params: { locale: string };
-}>) {
-    if (!findLocale(locale)) notFound();
-
+}: Readonly<{ children: React.ReactNode }>) {
     return children;
 }

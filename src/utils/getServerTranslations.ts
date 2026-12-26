@@ -1,5 +1,5 @@
 import { createInstance } from "i18next";
-import { findLocale, resources } from "@/i18n/resources";
+import { resources } from "@/i18n/resources";
 
 type TranslationOptions = Record<string, string | number | boolean | undefined>;
 
@@ -9,7 +9,7 @@ export async function getServerTranslation(locale: string) {
 
     await instance.init({
         resources,
-        lng: findLocale(locale),
+        lng: locale,
         fallbackLng: "English",
         interpolation: { escapeValue: false },
     });

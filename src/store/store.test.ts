@@ -6,7 +6,7 @@ import {
   postUserAnswers,
 } from "@/api/api";
 import { IAnswer, ICheckAnswers, IVirtualRoom } from "@/models";
-import { setToLocalStorage } from "./localStorageUtils";
+import { getFromLocalStorage, setToLocalStorage } from "./localStorageUtils";
 import { initialState, Store } from "./store";
 
 jest.mock("@/api/api", () => ({
@@ -652,6 +652,26 @@ describe("Store", () => {
       store.getState().setVRAnswers(results);
 
       expect(store.getState().results).toEqual(results);
+    });
+  });
+
+  describe("saved interface language", () => {
+    const load = (saved: string) => {
+      (getFromLocalStorage as jest.Mock).mockImplementation(
+        (key: string, fallback: unknown) =>
+          key === "selectedInterfaceLanguage" ? saved : fallback,
+      );
+      const store = Store();
+      store.getState().loadFromLocalStorage();
+      return store.getState().selectedInterfaceLanguage;
+    };
+
+    it("accepts the lower-case names of the old site version", () => {
+      expect(load("ukrainian")).toBe("Ukrainian");
+    });
+
+    it("uses English for an unknown language", () => {
+      expect(load("xyz")).toBe("English");
     });
   });
 

@@ -14,6 +14,6 @@ export type Locale = keyof typeof resources;
 
 export const locales = Object.keys(resources) as Locale[];
 
-// Ignores letter case: browsers of old visitors may still store "ukrainian"
+// Ignores letter case: an old version of the site saved "ukrainian", not "Ukrainian"
 export const findLocale = (value: string): Locale | undefined =>
     locales.find((locale) => locale.toLowerCase() === value.toLowerCase());

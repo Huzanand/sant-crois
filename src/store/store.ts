@@ -9,6 +9,7 @@ import {
 } from "@/api/api";
 import { IAnswer, IData, IFiltersNullable, IState, IStore } from "@/models";
 import { devtools, persist } from "zustand/middleware";
+import { findLocale } from "@/i18n/resources";
 import { createStore } from "zustand/vanilla";
 import { getFromLocalStorage, setToLocalStorage } from "./localStorageUtils";
 import axios from "axios";
@@ -73,12 +74,13 @@ export const Store = (initState: IState = initialState) => {
             loadFromLocalStorage: () => {
               if (typeof window === "undefined") return;
               set({
-                selectedInterfaceLanguage: getFromLocalStorage(
-                  "selectedInterfaceLanguage",
-                  initState.selectedInterfaceLanguage
-                    ? initState.selectedInterfaceLanguage
-                    : "english",
-                ),
+                selectedInterfaceLanguage:
+                  findLocale(
+                    getFromLocalStorage(
+                      "selectedInterfaceLanguage",
+                      initState.selectedInterfaceLanguage,
+                    ),
+                  ) ?? "English",
                 selectedLearningLanguage: getFromLocalStorage(
                   "selectedLearningLanguage",
                   initState.selectedLearningLanguage
