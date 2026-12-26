@@ -1,11 +1,11 @@
-version: "3"
+# Local run: docker compose up --build
+# Takes NEXT_PUBLIC_API_BASE_URL from .env (see .env.example)
 services:
-  my-app:
+  library-fe:
     build:
       context: .
       args:
-        - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=${NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY}
+        # Next.js puts this address into the build, so rebuild after you change it
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Set NEXT_PUBLIC_API_BASE_URL in .env}
     ports:
       - "3000:3000"
-    environment:
-      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
