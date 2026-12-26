@@ -6,7 +6,6 @@
 ├── fly.toml
 ├── next-env.d.ts
 ├── next.config.js
-├── npm
 ├── package-lock.json
 ├── package.json
 ├── public
@@ -110,11 +109,8 @@
 │   │   ├── logoBottom.svg
 │   │   ├── logoTop.svg
 │   │   ├── maskot_not_found.png
-│   │   ├── popup_L.png
-│   │   ├── popup_S.png
 │   │   └── svg
 │   │       ├── arrow-down.svg
-│   │       ├── footer.svg
 │   │       └── icons.tsx
 │   ├── components
 │   │   ├── ageFilter
@@ -172,9 +168,6 @@
 │   │   ├── pagination
 │   │   │   ├── Pagination.tsx
 │   │   │   └── pagination.module.css
-│   │   ├── progressbar
-│   │   │   ├── ProgressBar.tsx
-│   │   │   └── progressBar.module.css
 │   │   ├── rating
 │   │   │   ├── Rating.tsx
 │   │   │   └── rating.module.css
@@ -236,8 +229,7 @@
 │   │   ├── English.json
 │   │   ├── French.json
 │   │   ├── German.json
-│   │   ├── Ukrainian.json
-│   │   └── locales.d.ts
+│   │   └── Ukrainian.json
 │   ├── models
 │   │   ├── index.ts
 │   │   └── interceptorsStore.ts
