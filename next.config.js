@@ -16,6 +16,9 @@ const nextConfig = {
             ],
         },
     ],
+    // Keeps the order of CSS files. The default ("loose") can put globals.css after the
+    // component styles, and then the global classes change the size of selects
+    experimental: { cssChunking: "strict" },
     eslint: {
         ignoreDuringBuilds: true,
     },
